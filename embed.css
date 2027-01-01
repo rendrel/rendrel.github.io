@@ -1,1 +1,38 @@
-html.embedded{overflow:hidden;scroll-behavior:auto}.embedded :is(header,footer,#notes,.wave,#contents,#story,#back,.paints,#notice){display:none}.embedded #mix{padding:0 5vw;min-height:100svh;background:#fb94c5}.embedded .top{display:none}.embedded #cover{min-height:0}.embedded #cover h1{padding-top:6vh;margin:0;text-align:center}.embedded #preview,.embedded main:has(#preview){height:100svh;min-height:0}.embedded .panel{display:flex;flex-direction:column;justify-content:center;padding:0 4vw;overflow:visible}.embedded main:has(#preview){grid-template-columns:1.4fr 1fr}.embedded #preview canvas{width:min(100%,100svh - 150px)}.embedded .panel .group{padding-block:14px}.embedded #samples img{height:54px}.embedded #palette button{min-height:44px}@media(max-width:760px){.embedded #mix{display:flex;flex-direction:column;justify-content:center;gap:16px}.embedded #mix>div{width:min(100%,490px)}.embedded #mix h2+p{margin:6px 0 12px}.embedded .box{margin:0;padding:16px}.embedded .flavour{padding:12px 0}.embedded .flavour p{display:none}.embedded #cans{margin:18px auto;max-width:290px}.embedded #preview{height:auto}.embedded #preview canvas{width:260px}.embedded .panel{padding:8px 5vw}.embedded .panel .group{padding-block:10px}.embedded .panel .group:first-of-type,.embedded .panel>.group:nth-child(2){display:none}.embedded .panel>.row{margin:0}}.embedded #cover .caption a{display:inline-flex;align-items:center;min-height:44px}.embedded .panel .group .paints{display:none}.embedded .panel{min-height:fit-content}@media(max-width:760px){.embedded main:has(#preview){height:auto}.embedded .panel{justify-content:flex-start}.embedded .panel label{margin-top:8px}.embedded #preview canvas{width:230px}.embedded #mix{padding-block:30px}}
+html.embedded{overflow:hidden;scroll-behavior:auto}
+.embedded :is(header,footer,#notes,.wave,#contents,#story,#back,.paints,#notice){display:none}
+.embedded #mix{padding:0 5vw;min-height:100svh;background:#fb94c5}
+.embedded .top{display:none}
+.embedded #cover{min-height:0}
+.embedded #cover h1{padding-top:6vh;margin:0;text-align:center}
+.embedded #preview,.embedded main:has(#preview){height:100svh;min-height:0}
+.embedded .panel{display:flex;flex-direction:column;justify-content:center;padding:0 4vw;overflow:visible}
+.embedded main:has(#preview){grid-template-columns:1.4fr 1fr}
+.embedded #preview canvas{width:min(100%,100svh - 150px)}
+.embedded .panel .group{padding-block:14px}
+.embedded #samples img{height:54px}
+.embedded #palette button{min-height:44px}
+@media(max-width:760px){
+ .embedded #mix{display:flex;flex-direction:column;justify-content:center;gap:16px}
+ .embedded #mix>div{width:min(100%,490px)}
+ .embedded #mix h2+p{margin:6px 0 12px}
+ .embedded .box{margin:0;padding:16px}
+ .embedded .flavour{padding:12px 0}
+ .embedded .flavour p{display:none}
+ .embedded #cans{margin:18px auto;max-width:290px}
+ .embedded #preview{height:auto}
+ .embedded #preview canvas{width:260px}
+ .embedded .panel{padding:8px 5vw}
+ .embedded .panel .group{padding-block:10px}
+ .embedded .panel .group:first-of-type,.embedded .panel>.group:nth-child(2){display:none}
+ .embedded .panel>.row{margin:0}
+}
+.embedded #cover .caption a{display:inline-flex;align-items:center;min-height:44px}
+.embedded .panel .group .paints{display:none}
+.embedded .panel{min-height:fit-content}
+@media(max-width:760px){
+ .embedded main:has(#preview){height:auto}
+ .embedded .panel{justify-content:flex-start}
+ .embedded .panel label{margin-top:8px}
+ .embedded #preview canvas{width:230px}
+ .embedded #mix{padding-block:30px}
+}

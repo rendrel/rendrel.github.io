@@ -1,1 +1,30 @@
-@font-face{font-family:Water;src:url(../fonts/bodonimoda.ttf);font-weight:400 900;font-display:swap}#copy{margin:24px 0;max-width:47ch;font-size:clamp(20px,2vw,36px)}#both{display:grid;grid-template-columns:1fr 1fr;gap:2vw;padding:2vw}#both img{width:100%;height:64svh;object-fit:cover;display:block}.plain nav{justify-content:start}html:not(.plain) body{background:#eeeade;color:#2b2723}html:not(.plain) header{position:relative;z-index:2;padding:12px 4vw;border-color:currentColor}html:not(.plain) header strong{font:600 48px/.95 Water;letter-spacing:-.1em}html:not(.plain) button{border-color:currentColor;border-radius:40px}html:not(.plain) .hero{position:relative;background:#292823;height:calc(100svh - 72px);min-height:530px;color:#fffdee;display:flex;align-items:end;padding:4vw;isolation:isolate}html:not(.plain) .hero figure,html:not(.plain) .hero img,html:not(.plain) .hero:after{position:absolute;inset:0;width:100%;height:100%;border-radius:0;z-index:-2}html:not(.plain) .hero:after{content:"";background:linear-gradient(transparent 24%,#14110dd9);z-index:-1}html:not(.plain) h1,html:not(.plain) #both a,html:not(.plain) h2{font:500 14.6vw/1.05 Water;letter-spacing:-.085em}html:not(.plain) .hero p{position:absolute;top:4vw;left:4vw;margin:0;font:italic 2.5vw Georgia;text-shadow:0 2px 9px #000}html:not(.plain) .hero .cta{background:none;text-decoration:underline;padding:34px 0 0}html:not(.plain) nav{position:absolute;right:4vw;bottom:3.8vw}html:not(.plain) #both a{font-size:5vw;text-decoration:none}html:not(.plain) h2{font-size:7vw}html:not(.plain) #copy{font-family:Georgia;line-height:1.5}@media(max-width:700px){html:not(.plain) header span{font-size:13px}html:not(.plain) header strong{font-size:37px}html:not(.plain) header{gap:6px}html:not(.plain) .hero{padding-bottom:112px}html:not(.plain) .hero p{font-size:25px;top:30px}html:not(.plain) nav{bottom:30px;left:4vw}html:not(.plain) #both img{height:48svh}html:not(.plain) #both a{font-size:7vw}html:not(.plain) h2{font-size:11vw}}@media(prefers-reduced-motion:no-preference){html:not(.plain) .hero figure{overflow:hidden}html:not(.plain) .hero #photo{transition:scale 1.2s ease-out}html:not(.plain) .hero:has(nav button:hover) #photo{scale:1.05}#both a{animation:unfold .86s cubic-bezier(.16,.72,.13,1) backwards}#both a+a{animation-delay:.13s}@keyframes unfold{0%{clip-path:inset(0 0 100%);translate:0 25px}to{clip-path:inset(-4%)}}}
+@font-face{font-family:Water;src:url(../fonts/bodonimoda.ttf);font-weight:400 900;font-display:swap}
+#copy{margin:24px 0;max-width:47ch;font-size:clamp(20px,2vw,36px)}
+#both{display:grid;grid-template-columns:1fr 1fr;gap:2vw;padding:2vw}
+#both img{width:100%;height:64svh;object-fit:cover;display:block}
+.plain nav{justify-content:start}
+html:not(.plain){
+ body{background:#eeeade;color:#2b2723}
+ header{position:relative;z-index:2;padding:12px 4vw;border-color:currentColor}
+ header strong{font:600 48px/.95 Water;letter-spacing:-.1em}
+ button{border-color:currentColor;border-radius:40px}
+ .hero{position:relative;background:#292823;height:calc(100svh - 72px);min-height:530px;color:#fffdee;display:flex;align-items:end;padding:4vw;isolation:isolate}
+ .hero figure,.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;border-radius:0;z-index:-2}
+ .hero:after{content:'';background:linear-gradient(transparent 24%,#14110dd9);z-index:-1}
+ h1,#both a,h2{font:500 14.6vw/1.05 Water;letter-spacing:-.085em}
+ .hero p{position:absolute;top:4vw;left:4vw;margin:0;font:italic 2.5vw Georgia;text-shadow:0 2px 9px #000}
+ .hero .cta{background:none;text-decoration:underline;padding:34px 0 0}
+ nav{position:absolute;right:4vw;bottom:3.8vw}
+ #both a{font-size:5vw;text-decoration:none}
+ h2{font-size:7vw}
+ #copy{font-family:Georgia;line-height:1.5}
+}
+@media(max-width:700px){html:not(.plain){header span{font-size:13px}header strong{font-size:37px}header{gap:6px}.hero{padding-bottom:112px}.hero p{font-size:25px;top:30px}nav{bottom:30px;left:4vw}#both img{height:48svh}#both a{font-size:7vw}h2{font-size:11vw}}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.plain) .hero figure{overflow:hidden}
+ html:not(.plain) .hero #photo{transition:scale 1.2s ease-out}
+ html:not(.plain) .hero:has(nav button:hover) #photo{scale:1.05}
+ #both a{animation:unfold .86s cubic-bezier(.16,.72,.13,1) backwards}
+ #both a+a{animation-delay:.13s}
+ @keyframes unfold{from{clip-path:inset(0 0 100%);translate:0 25px}to{clip-path:inset(-4%)}}
+}

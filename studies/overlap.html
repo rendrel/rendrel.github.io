@@ -1,1 +1,57 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overlap · Poster festival</title><script>const mode=new URLSearchParams(location.search).get("view"),plain=mode==="plain",revised=!plain&&mode!=="first";document.documentElement.className=plain?"plain":revised?"final":"first";const get=e=>document.getElementById(e),reduced=matchMedia("(prefers-reduced-motion:reduce)");</script><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="overlap.css"><header><strong>Overlap</strong><span>12 June · Bristol</span><a href="#schedule">Programme ↓</a></header><main><section class="hero"><div><h1>Overlap</h1><p>One day of poster design<br>at the Old Print Works.</p><a href="#schedule" class="cta">Plan your day ↓</a></div><svg viewBox="0 0 1000 530" role="img" aria-label="Interlocking blue and orange printer’s curves" preserveAspectRatio="xMidYMid slice"></svg></section><section class="content" id="schedule"><h2>Programme</h2><nav aria-label="Programme filters"><button aria-pressed="true">All</button><button aria-pressed="false">Talks</button><button aria-pressed="false">Workshops</button><button class="revision" aria-pressed="false">My picks (<span id="count">0</span>)</button></nav><div id="list"></div><p role="status" id="status"></p></section></main><footer><a href="../?study=overlap#compare">← Considered</a><span>Fictional programme · Picks stay in this tab</span></footer><script src="overlap.js"></script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overlap · Poster festival</title><script src="mode.js"></script><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="overlap.css">
+<header><strong>Overlap</strong><span>12 June · Bristol</span><a href="#schedule">Programme ↓</a></header>
+<main><section class="hero"><div><h1>Overlap</h1><p>One day of poster design<br>at the Old Print Works.</p><a href="#schedule" class="cta">Plan your day ↓</a></div>
+<svg viewBox="0 0 1000 530" role="img" aria-label="Interlocking blue and orange printer’s curves" preserveAspectRatio="xMidYMid slice"></svg></section>
+<section class="content" id="schedule"><h2>Programme</h2>
+<nav aria-label="Programme filters"><button aria-pressed="true">All</button><button aria-pressed="false">Talks</button><button aria-pressed="false">Workshops</button><button class="revision" aria-pressed="false">My picks (<span id="count">0</span>)</button></nav>
+<div id="list"></div><p role="status" id="status"></p></section></main>
+<footer><a href="../compare.html?study=overlap#compare">← Comparison</a><span>Fictional programme · Picks stay in this tab</span></footer>
+<script>
+const svg=document.querySelector('svg')
+for(let i=0;i<43;i++){
+ const a=i/42
+ svg.insertAdjacentHTML('beforeend','<ellipse cx="'+(120+a*760)+'" cy="270" rx="'+(65+98*Math.sin(a*Math.PI))+'" ry="242" transform="rotate('+(a*194-65)+' '+(120+a*760)+' 270)" fill="none" stroke="'+(i<21?'#ff441a':'#062ac7')+'" stroke-width="9"/>')
+}
+const shapes=[...svg.children]
+shapes.forEach((shape,i)=>shape.style.setProperty('--n',i))
+let pointer=0,raf=0
+function print(){
+ raf=0
+ const shift=plain||reduced.matches?0:pointer+Math.min(1,scrollY/innerHeight)*85
+ shapes.forEach((shape,i)=>{
+  const a=i/42
+  shape.setAttribute('transform','rotate('+(a*194-65+shift*Math.sin(Math.PI*a))+' '+(120+a*760)+' 270)')
+ })
+}
+function schedulePrint(){if(!raf)raf=requestAnimationFrame(print)}
+svg.onpointermove=e=>{pointer=(e.clientX/innerWidth-.5)*125;schedulePrint()}
+svg.onpointerleave=()=>{pointer=0;schedulePrint()}
+addEventListener('scroll',schedulePrint,{passive:true})
+reduced.addEventListener('change',schedulePrint)
+const sessions=[['10:00','Talk','Printing the city','Studio A'],['11:00','Workshop','Two inks, four colours','Press room'],['13:30','Talk','The street as a gallery','Studio A'],['15:00','Workshop','Cut type by hand','Press room'],['17:30','Talk','A poster after dark','Studio B']]
+const picks=new Set(),filters=[...document.querySelectorAll('nav button')]
+let filter=0
+function update(){
+ get('count').textContent=picks.size
+ filters.forEach((f,i)=>f.setAttribute('aria-pressed',i===filter))
+ let shown=0
+ sessions.forEach((s,i)=>{
+  const row=get('row'+i)
+  row.hidden=![true,s[1]==='Talk',s[1]==='Workshop',picks.has(i)][filter]
+  if(!row.hidden)shown++
+  const button=row.querySelector('button')
+  button.textContent=picks.has(i)?'Saved ✓':'Save +'
+  button.setAttribute('aria-pressed',picks.has(i))
+ })
+ get('status').textContent=shown?'':'No picks yet. Choose All to browse the programme.'
+}
+sessions.forEach(([time,type,name,location],i)=>{
+ const row=document.createElement('div');row.id='row'+i;row.className='item row'
+ row.innerHTML='<time>'+time+'</time><div><strong>'+name+'</strong>'+type+' · '+location+'</div><button aria-label="Save '+name+'"></button>'
+ row.querySelector('button').onclick=()=>{picks.has(i)?picks.delete(i):picks.add(i);update();if(row.hidden)filters[3].focus()}
+ get('list').append(row)
+})
+filters.forEach((f,i)=>f.onclick=()=>{filter=i;update()
+ if(!reduced.matches&&!plain)document.querySelectorAll('.item:not([hidden])').forEach((row,i)=>row.animate([{translate:'0 28px',opacity:0},{translate:'0 0',opacity:1}],{duration:440,delay:i*65,fill:'backwards',easing:'ease-out'}))})
+update()
+</script></html>

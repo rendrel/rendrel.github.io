@@ -1,0 +1,32 @@
+/* Long-lived movement belongs to the landscape, never the reading surface. */
+.waterGlints{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.65}
+.heroWater{mask-image:linear-gradient(transparent 64%,#000 71%,#000 91%,transparent)}
+.harbourWater{mask-image:linear-gradient(transparent 64%,#000 69%,#000 90%,transparent)}
+.harbour>.waterGlints{z-index:1}
+/* Soft directional light: feathered outer cone and a narrower translucent core. */
+.beam{left:16.4%;top:-7.5%;width:62%;height:50%;background:none;clip-path:none;opacity:.93;transform-origin:0 50%;pointer-events:none;mix-blend-mode:screen;z-index:2}
+.beamSweep{width:100%;height:100%;overflow:visible;transform-origin:0 50%}
+.lanternGlow{position:absolute;left:16.4%;top:17.4%;width:4%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff6ba99 0%,#ffcf6b44 20%,#ffb74d11 50%,transparent 70%);mix-blend-mode:screen;pointer-events:none;z-index:2}
+.returnBoat{z-index:3}
+@media(prefers-reduced-motion:no-preference){
+ .scene .sail{animation:cross 3.2s var(--rise) backwards,boatRock 7.6s cubic-bezier(.45,.05,.55,.95) 3.2s infinite alternate;animation-play-state:running,paused}
+ .scene .flock{animation:glide 3.9s var(--rise) backwards,windCarry 14s cubic-bezier(.45,.05,.55,.95) 3.9s infinite alternate;animation-play-state:running,paused}
+ .scene .pair{animation:glide 3.9s var(--rise) .19s backwards,windCarryFar 17s cubic-bezier(.45,.05,.55,.95) 4.09s infinite alternate;animation-play-state:running,paused}
+ .scene.is-alive .sail,.scene.is-alive .flock,.scene.is-alive .pair{animation-play-state:running,running}
+ .waterGlints .glimmer{animation:glintDrift 7s cubic-bezier(.37,0,.63,1) infinite alternate;animation-play-state:paused}
+ .waterGlints .g1{animation-duration:11s;animation-delay:-4s;animation-direction:alternate-reverse}
+ .waterGlints .g2{animation-duration:8.7s;animation-delay:-2s}
+ .is-alive .waterGlints .glimmer{animation-play-state:running}
+ .harbour .returnBoat{animation:boatRock 8.7s cubic-bezier(.45,.05,.55,.95) infinite alternate;animation-play-state:paused}
+ .harbour .beamSweep{animation:lampSweep 10.5s cubic-bezier(.45,.05,.55,.95) infinite alternate;animation-play-state:paused}
+ .harbour .lanternGlow{animation:lanternBreathe 5.5s ease-in-out infinite alternate;animation-play-state:paused}
+ .harbour.is-alive .returnBoat,.harbour.is-alive .beamSweep,.harbour.is-alive .lanternGlow{animation-play-state:running}
+ @keyframes boatRock{0%{translate:-16px 1.5px;rotate:-1.8deg}42%{translate:0 -5px;rotate:1.2deg}100%{translate:19px .5px;rotate:-.9deg}}
+ @keyframes windCarry{0%{transform:translate(0,0)}40%{transform:translate(44px,-9px)}100%{transform:translate(96px,-22px)}}
+ @keyframes windCarryFar{0%{transform:translate(0,0)}55%{transform:translate(-35px,9px)}100%{transform:translate(-68px,-7px)}}
+ @keyframes glintDrift{0%{transform:translateX(-9px);opacity:.25}37%{opacity:.92}100%{transform:translateX(10px);opacity:.5}}
+ @keyframes lampSweep{0%{transform:rotate(-6deg) scaleY(.84);opacity:.72}48%{opacity:1}100%{transform:rotate(7.5deg) scaleY(1.16);opacity:.63}}
+ @keyframes lanternBreathe{from{opacity:.68}to{opacity:1}}
+}
+
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){.scene .sail,.harbour .returnBoat{animation-name:cross,boatRockMobile}.harbour .returnBoat{animation-name:boatRockMobile}@keyframes boatRockMobile{0%{translate:-7px 1px;rotate:-1.8deg}42%{translate:0 -3px;rotate:1.2deg}100%{translate:9px .5px;rotate:-.9deg}}}
