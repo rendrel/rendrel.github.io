@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bay · Architecture journal</title><script src="mode.js"></script><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="bay.css">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bay · Architecture journal</title><script src="mode.js?v=3d1fa13364"></script><link rel="stylesheet" href="base.css?v=3d1fa13364"><link rel="stylesheet" href="bay.css?v=3d1fa13364">
 <header><strong>Bay</strong><span>A journal of concrete</span><button class="revision" id="pair" aria-pressed="false">Compare</button></header>
 <main>
 <section class="hero"><div><h1 id="title"></h1><p id="place"></p><a href="#notes" class="cta">Read field notes ↓</a></div>
@@ -7,54 +7,4 @@
 <div id="both" hidden></div>
 <section id="notes" class="content"><h2 id="building"></h2><p id="copy"></p><a id="credit"></a></section></main>
 <footer><a href="../compare.html?study=bay#compare">← Comparison</a><span>Architecture · Two studies in light</span></footer>
-<script>
-const subjects=[
- ['Rowley Way','Alexandra & Ainsworth Estate','London','rowley','Kristina Latypova','DP9owaPS7c4','Look along the balconies. Each deck steps back just enough to give the next one a piece of sky. At street level the long runs of concrete read as a single line. Look up and the line breaks into a hundred private edges.'],
- ['M+','M+ Museum','Hong Kong','museum','I P','tKk7L7OIx40','Two walls come close enough for a sliver of sky to become the brightest object in the picture. Follow the shadow down the seam and the weight of the structure seems to shift from one wall to the other.']
-]
-let index=0
-function show(i){
- const forward=i>=index
- const photo=get('photo')
- if(!reduced.matches&&!plain){
-  document.querySelector('.outgoing')?.remove()
-  if(photo.complete&&photo.naturalWidth){
-   const old=photo.cloneNode(false)
-   old.removeAttribute('id')
-   old.className='outgoing'
-   old.alt=''
-   photo.before(old)
-   const leave=old.animate([{scale:1},{scale:1.12}],{duration:1150,easing:'ease-out'})
-   leave.onfinish=leave.oncancel=()=>old.remove()
-  }
-  for(const node of [get('title'),get('place')]){
-   node.getAnimations().forEach(a=>a.cancel())
-   node.animate([{translate:'0 32px',opacity:0,clipPath:'inset(0 0 100%)'},{translate:'0 0',opacity:1,clipPath:'inset(-20%)'}],{duration:880,delay:140,fill:'backwards',easing:'cubic-bezier(.18,.76,.2,1)'})
-  }
- }
- index=(i+subjects.length)%subjects.length
- const [title,name,place,image,author,id,copy]=subjects[index]
- get('title').textContent=title;get('place').textContent=place
- get('photo').src='assets/'+image+'.jpg';get('photo').alt=name+' in '+place
- get('no').textContent='0'+(index+1)+' / 02'
- get('building').textContent=name;get('copy').textContent=copy
- get('credit').textContent='Photograph by '+author+' ↗'
- get('credit').href='https://unsplash.com/photos/'+id
- if(!reduced.matches&&!plain)get('photo').animate([{clipPath:forward?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:1080,easing:'cubic-bezier(.6,0,.21,1)'})
-}
-get('next').onclick=()=>show(index+1)
-get('prev').onclick=()=>show(index-1)
-function compare(active){
- get('both').hidden=!active
- document.querySelector('.hero').hidden=active
- get('pair').textContent=active?'Close':'Compare'
- get('pair').setAttribute('aria-pressed',active)
-}
-get('pair').onclick=()=>compare(get('both').hidden)
-subjects.forEach(([title,,,image],i)=>{
- const a=document.createElement('a');a.href='#notes';a.innerHTML='<img alt="" src="assets/'+image+'.jpg">'+title+' ↓'
- a.onclick=()=>{compare(false);show(i)}
- get('both').append(a)
-})
-show(0)
-</script></html>
+<script>const subjects=[["Rowley Way","Alexandra & Ainsworth Estate","London","rowley","Kristina Latypova","DP9owaPS7c4","Look along the balconies. Each deck steps back just enough to give the next one a piece of sky. At street level the long runs of concrete read as a single line. Look up and the line breaks into a hundred private edges."],["M+","M+ Museum","Hong Kong","museum","I P","tKk7L7OIx40","Two walls come close enough for a sliver of sky to become the brightest object in the picture. Follow the shadow down the seam and the weight of the structure seems to shift from one wall to the other."]];let index=0;function show(e){const i=e>=index,o=get("photo");if(!reduced.matches&&!plain){if(document.querySelector(".outgoing")?.remove(),o.complete&&o.naturalWidth){const t=o.cloneNode(!1);t.removeAttribute("id"),t.className="outgoing",t.alt="",o.before(t);const a=t.animate([{scale:1},{scale:1.12}],{duration:1150,easing:"ease-out"});a.onfinish=a.oncancel=()=>t.remove()}for(const t of[get("title"),get("place")])t.getAnimations().forEach(a=>a.cancel()),t.animate([{translate:"0 32px",opacity:0,clipPath:"inset(0 0 100%)"},{translate:"0 0",opacity:1,clipPath:"inset(-20%)"}],{duration:880,delay:140,fill:"backwards",easing:"cubic-bezier(.18,.76,.2,1)"})}index=(e+subjects.length)%subjects.length;const[n,s,c,l,r,h,g]=subjects[index];get("title").textContent=n,get("place").textContent=c,get("photo").src="assets/"+l+".jpg",get("photo").alt=s+" in "+c,get("no").textContent="0"+(index+1)+" / 02",get("building").textContent=s,get("copy").textContent=g,get("credit").textContent="Photograph by "+r+" \u2197",get("credit").href="https://unsplash.com/photos/"+h,!reduced.matches&&!plain&&get("photo").animate([{clipPath:i?"inset(0 0 0 100%)":"inset(0 100% 0 0)"},{clipPath:"inset(0)"}],{duration:1080,easing:"cubic-bezier(.6,0,.21,1)"})}get("next").onclick=()=>show(index+1),get("prev").onclick=()=>show(index-1);function compare(e){get("both").hidden=!e,document.querySelector(".hero").hidden=e,get("pair").textContent=e?"Close":"Compare",get("pair").setAttribute("aria-pressed",e)}get("pair").onclick=()=>compare(get("both").hidden),subjects.forEach(([e,,,i],o)=>{const n=document.createElement("a");n.href="#notes",n.innerHTML='<img alt="" src="assets/'+i+'.jpg">'+e+" \u2193",n.onclick=()=>{compare(!1),show(o)},get("both").append(n)}),show(0);</script></html>

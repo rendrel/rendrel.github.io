@@ -1,34 +1,7 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nola · Ice cream</title><script src="mode.js"></script><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="nola.css">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nola · Ice cream</title><script src="mode.js?v=3d1fa13364"></script><link rel="stylesheet" href="base.css?v=3d1fa13364"><link rel="stylesheet" href="nola.css?v=3d1fa13364">
 <header><strong>Nola</strong><nav><a href="#flavours">Flavours</a><a href="#cone">My cone (<span id="count">0</span>)</a></nav></header>
 <main><section class="hero"><div><h1><span class="basic">Ice cream at Nola</span><span class="directed">Nola</span></h1><p>Three flavours.<br>One very good cone.</p><a class="cta" href="#flavours">Build a cone ↓</a></div><figure><img src="assets/double.jpg" alt="Two vanilla scoops on a waffle cone"></figure></section>
 <section class="content" id="flavours"><div><h2>Pick your scoops</h2><p>Up to two scoops. Waffle cone included.</p><div id="menu"></div></div>
 <aside id="cone"><h2>Your cone</h2><div id="stack" aria-hidden="true"></div><p id="total" aria-live="polite"></p><button id="undo" class="revision">Remove last scoop</button> <button id="clear">Start over</button></aside></section></main>
 <footer><a href="../compare.html?study=nola#compare">← Comparison</a><span>Concept menu · No orders</span><a href="https://unsplash.com/photos/HLt6jQLf_J0">Photo by Rachael Gorjestani</a></footer>
-<script>
-const flavours=[['Malted vanilla',3,'#fffcdd'],['Cherry milk',3.5,'#ff628c'],['Pistachio',4,'#adce56']]
-const cone=[]
-flavours.forEach(([name,price,color],i)=>{
- const row=document.createElement('div')
- row.className='item row'
- row.innerHTML='<strong>'+name+'</strong><button aria-label="Add '+name+'">+ $'+price.toFixed(2)+'</button>'
- row.style.setProperty('--paint',color)
- row.querySelector('button').onclick=()=>{if(cone.length<2)cone.push(i);draw()}
- get('menu').append(row)
-})
-function draw(){
- get('stack').innerHTML=cone.map(i=>'<i style="background:'+flavours[i][2]+'"></i>').join('')
- get('total').textContent=cone.length?cone.map(i=>flavours[i][0]).join(' + ')+' · $'+cone.reduce((s,i)=>s+flavours[i][1],0).toFixed(2):'Your cone is empty.'
- get('count').textContent=cone.length
- get('clear').disabled=get('undo').disabled=!cone.length
- document.querySelectorAll('.item button').forEach(b=>b.disabled=cone.length===2)
-}
-get('undo').onclick=()=>{cone.pop();draw()}
-get('clear').onclick=()=>{cone.length=0;draw()}
-draw()
-const counter=get('flavours')
-function drift(){
- if(!plain)document.querySelector('.hero').style.setProperty('--drift',reduced.matches?'0px':Math.min(innerHeight,scrollY)*.18+'px')
-}
-addEventListener('scroll',drift,{passive:true})
-reduced.addEventListener('change',drift)
-</script></html>
+<script>const flavours=[["Malted vanilla",3,"#fffcdd"],["Cherry milk",3.5,"#ff628c"],["Pistachio",4,"#adce56"]],cone=[];flavours.forEach(([e,n,o],r)=>{const t=document.createElement("div");t.className="item row",t.innerHTML="<strong>"+e+'</strong><button aria-label="Add '+e+'">+ $'+n.toFixed(2)+"</button>",t.style.setProperty("--paint",o),t.querySelector("button").onclick=()=>{cone.length<2&&cone.push(r),draw()},get("menu").append(t)});function draw(){get("stack").innerHTML=cone.map(e=>'<i style="background:'+flavours[e][2]+'"></i>').join(""),get("total").textContent=cone.length?cone.map(e=>flavours[e][0]).join(" + ")+" \xB7 $"+cone.reduce((e,n)=>e+flavours[n][1],0).toFixed(2):"Your cone is empty.",get("count").textContent=cone.length,get("clear").disabled=get("undo").disabled=!cone.length,document.querySelectorAll(".item button").forEach(e=>e.disabled=cone.length===2)}get("undo").onclick=()=>{cone.pop(),draw()},get("clear").onclick=()=>{cone.length=0,draw()},draw();const counter=get("flavours");function drift(){plain||document.querySelector(".hero").style.setProperty("--drift",reduced.matches?"0px":Math.min(innerHeight,scrollY)*.18+"px")}addEventListener("scroll",drift,{passive:!0}),reduced.addEventListener("change",drift);</script></html>
